@@ -1,0 +1,43 @@
+$primary:   #4f46e5;
+$text:      #111827;
+$text-light:#6b7280;
+$border:    #e5e7eb;
+
+.page-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.page-header {
+  margin-bottom: 1.5rem;
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: $text;
+    margin-top: 0.75rem;
+  }
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: $primary;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.form-card {
+  background: white;
+  border: 1px solid $border;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}

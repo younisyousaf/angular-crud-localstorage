@@ -1,0 +1,20 @@
+<div class="page-container">
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <button class="btn-back" (click)="onCancel()">
+      ← Back to Products
+    </button>
+    <h1>Add New Product</h1>
+  </div>
+
+  <!-- Card wrapping the shared form -->
+  <div class="form-card">
+    <app-product-form
+      [submitLabel]="'Add Product'"
+      (formSubmit)="onSubmit($event)"
+      (cancelled)="onCancel()"
+    />
+  </div>
+
+</div>

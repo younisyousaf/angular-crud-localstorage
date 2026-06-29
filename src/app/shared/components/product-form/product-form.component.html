@@ -1,0 +1,109 @@
+<form #productForm="ngForm" (ngSubmit)="onSubmit()" novalidate>
+
+  <!-- Name -->
+  <div class="form-group">
+    <label for="name">Product Name</label>
+    <input
+      id="name"
+      name="name"
+      type="text"
+      [(ngModel)]="formData.name"
+      #name="ngModel"
+      required
+      minlength="3"
+      placeholder="Enter product name"
+      [class.invalid]="name.invalid && name.touched"
+    />
+    <!-- Validation messages -->
+    <div class="error" *ngIf="name.invalid && name.touched">
+      <span *ngIf="name.errors?.['required']">Name is required.</span>
+      <span *ngIf="name.errors?.['minlength']">Minimum 3 characters.</span>
+    </div>
+  </div>
+
+  <!-- Category -->
+  <div class="form-group">
+    <label for="category">Category</label>
+    <select
+      id="category"
+      name="category"
+      [(ngModel)]="formData.category"
+      #category="ngModel"
+      required
+      [class.invalid]="category.invalid && category.touched"
+    >
+      <option value="" disabled>Select a category</option>
+      <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+    </select>
+    <div class="error" *ngIf="category.invalid && category.touched">
+      <span>Category is required.</span>
+    </div>
+  </div>
+
+  <!-- Price -->
+  <div class="form-group">
+    <label for="price">Price ($)</label>
+    <input
+      id="price"
+      name="price"
+      type="number"
+      [(ngModel)]="formData.price"
+      #price="ngModel"
+      required
+      min="0.01"
+      placeholder="0.00"
+      [class.invalid]="price.invalid && price.touched"
+    />
+    <div class="error" *ngIf="price.invalid && price.touched">
+      <span *ngIf="price.errors?.['required']">Price is required.</span>
+      <span *ngIf="price.errors?.['min']">Price must be greater than 0.</span>
+    </div>
+  </div>
+
+  <!-- Stock -->
+  <div class="form-group">
+    <label for="stock">Stock</label>
+    <input
+      id="stock"
+      name="stock"
+      type="number"
+      [(ngModel)]="formData.stock"
+      #stock="ngModel"
+      required
+      min="1"
+      placeholder="0"
+      [class.invalid]="stock.invalid && stock.touched"
+    />
+    <div class="error" *ngIf="stock.invalid && stock.touched">
+      <span *ngIf="stock.errors?.['required']">Stock is required.</span>
+      <span *ngIf="stock.errors?.['min']">Stock must be greater than 0.</span>
+    </div>
+  </div>
+
+  <!-- Description -->
+  <div class="form-group">
+    <label for="description">Description <span class="optional">(optional)</span></label>
+    <textarea
+      id="description"
+      name="description"
+      [(ngModel)]="formData.description"
+      rows="3"
+      placeholder="Enter product description"
+    ></textarea>
+  </div>
+
+  <!-- Actions -->
+  <div class="form-actions">
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="productForm.invalid"
+    >
+      {{ submitLabel }}
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="onCancel()">
+      Cancel
+    </button>
+  </div>
+
+</form>

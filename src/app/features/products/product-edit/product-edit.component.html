@@ -1,0 +1,39 @@
+<div class="page-container">
+
+  <!-- Not found state -->
+  <div class="not-found" *ngIf="notFound">
+    <h2>Product not found</h2>
+    <p>The product you're trying to edit doesn't exist.</p>
+    <button class="btn-back" (click)="onCancel()">← Back to Products</button>
+  </div>
+
+  <!-- Edit form — only shown when product is loaded -->
+  <ng-container *ngIf="!notFound">
+
+    <!-- Page Header -->
+    <div class="page-header">
+      <button class="btn-back" (click)="onCancel()">
+        ← Back to Products
+      </button>
+      <h1>Edit Product</h1>
+      <p class="subtitle" *ngIf="product">Editing: <strong>{{ product.name }}</strong></p>
+    </div>
+
+    <!-- Loading state — shown briefly before product is fetched -->
+    <div class="loading" *ngIf="!product">
+      <p>Loading product...</p>
+    </div>
+
+    <!-- Form Card — only shown when product data is ready -->
+    <div class="form-card" *ngIf="product">
+      <app-product-form
+        [product]="product"
+        [submitLabel]="'Update Product'"
+        (formSubmit)="onSubmit($event)"
+        (cancelled)="onCancel()"
+      />
+    </div>
+
+  </ng-container>
+
+</div>

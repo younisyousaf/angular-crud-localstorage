@@ -1,0 +1,58 @@
+<div class="list-container">
+
+  <!-- Header -->
+  <div class="list-header">
+    <h1>Products</h1>
+    <button class="btn btn-primary" (click)="goToAdd()">+ Add Product</button>
+  </div>
+
+  <!-- Empty state -->
+  <div class="empty-state" *ngIf="products.length === 0">
+    <p>No products yet.</p>
+    <button class="btn btn-primary" (click)="goToAdd()">Add your first product</button>
+  </div>
+
+  <!-- Products Table -->
+  <table class="products-table" *ngIf="products.length > 0">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Stock</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let product of products">
+        <td>{{ product.name }}</td>
+        <td>
+          <span class="badge">{{ product.category }}</span>
+        </td>
+        <td>${{ product.price | number:'1.2-2' }}</td>
+        <td>
+          <span [class.low-stock]="product.stock < 5">
+            {{ product.stock }}
+          </span>
+        </td>
+        <td class="actions">
+          <button class="btn btn-edit" (click)="goToEdit(product.id)">Edit</button>
+          <button class="btn btn-danger" (click)="confirmDelete(product.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-overlay" *ngIf="deleteTargetId">
+    <div class="modal">
+      <h3>Delete Product?</h3>
+      <p>This action cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="btn btn-danger" (click)="deleteProduct()">Yes, Delete</button>
+        <button class="btn btn-secondary" (click)="cancelDelete()">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+</div>

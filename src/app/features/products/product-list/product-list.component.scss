@@ -1,0 +1,141 @@
+$primary:    #4f46e5;
+$danger:     #ef4444;
+$edit:       #f59e0b;
+$secondary:  #6b7280;
+$bg:         #f9fafb;
+$border:     #e5e7eb;
+$text:       #111827;
+$text-light: #6b7280;
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.list-container {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.list-header {
+  @include flex-between;
+  margin-bottom: 2rem;
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: $text;
+  }
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: opacity 0.2s;
+
+  &:hover { opacity: 0.85; }
+
+  &.btn-primary   { background: $primary;   color: white; }
+  &.btn-danger    { background: $danger;    color: white; }
+  &.btn-edit      { background: $edit;      color: white; }
+  &.btn-secondary { background: $secondary; color: white; }
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+
+  th, td {
+    padding: 0.875rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid $border;
+  }
+
+  th {
+    background: $bg;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $text-light;
+  }
+
+  tbody tr:hover {
+    background: $bg;
+  }
+
+  .actions {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+.badge {
+  background: #ede9fe;
+  color: $primary;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.low-stock {
+  color: $danger;
+  font-weight: 600;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 4rem 1rem;
+  color: $text-light;
+
+  p { margin-bottom: 1rem; font-size: 1rem; }
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: white;
+  border-radius: 10px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: $text;
+  }
+
+  p {
+    color: $text-light;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .modal-actions {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+  }
+}
